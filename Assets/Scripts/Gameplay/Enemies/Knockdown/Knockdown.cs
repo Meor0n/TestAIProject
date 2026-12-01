@@ -1,16 +1,17 @@
 using System.Collections;
 using UnityEngine;
 
-// A hit stronger than knockdownForce turns the kinematic body dynamic so it topples over,
-// then after downTime it smoothly stands back up where it fell.
-[RequireComponent(typeof(Rigidbody), typeof(ImpactSensor))]
+// A hit stronger than knockdownForce drops the body into ragdoll; after downTime it stands back up, blending
+// the fallen pose into the animation. Death drops it for good, and the killing hit still pushes the corpse.
+[RequireComponent(typeof(Ragdoll), typeof(ImpactSensor), typeof(Health))]
 public class Knockdown : MonoBehaviour
 {
     [SerializeField] float knockdownForce = 2500f;
     [SerializeField] float downTime = 3f;
     [SerializeField] float getUpTime = 0.6f;
 
-    Rigidbody rb;
+    Ragdoll ragdoll;
+    Health health;
     float standHeight;
     bool down;
 
@@ -18,42 +19,44 @@ public class Knockdown : MonoBehaviour
 
     void Awake()
     {
-        rb = GetComponent<Rigidbody>();
-        standHeight = transform.position.y; // shortcut: assumes flat ground, raycast down if terrain gets uneven
+        ragdoll = GetComponent<Ragdoll>();
+        health = GetComponent<Health>();
         GetComponent<ImpactSensor>().Hit += OnHit;
+        health.Died += _ => { StopAllCoroutines(); Fall(); };
     }
+
+    void OnEnable()
+    {
+        standHeight = transform.position.y; // shortcut: assumes flat ground, raycast down if terrain gets uneven
+        down = false;
+    }
+
+    void OnDisable() => StopAllCoroutines();
 
     void OnHit(Collision collision, float force)
     {
-        if (down || force < knockdownForce) return;
+        if (!health.IsDead && force < knockdownForce) return;
 
-        down = true;
-        rb.isKinematic = false;
+        Fall();
         Vector3 point = collision.GetContact(0).point;
         Vector3 dir = Vector3.ProjectOnPlane(transform.position - point, Vector3.up).normalized;
-        // push at the top of the body so it tips over instead of sliding
-        Vector3 top = new Vector3(point.x, collision.GetContact(0).thisCollider.bounds.max.y, point.z);
-        rb.AddForceAtPosition(dir * collision.impulse.magnitude, top, ForceMode.Impulse);
+        ragdoll.Push(point, dir * collision.impulse.magnitude);
+        if (health.IsDead) return;
+        StopAllCoroutines();
         StartCoroutine(GetUp());
+    }
+
+    void Fall()
+    {
+        down = true;
+        ragdoll.Enable();
     }
 
     IEnumerator GetUp()
     {
         yield return new WaitForSeconds(downTime);
-        rb.isKinematic = true;
-
-        Vector3 fromPos = transform.position;
-        Quaternion fromRot = transform.rotation;
-        Vector3 toPos = new Vector3(fromPos.x, standHeight, fromPos.z);
-        Quaternion toRot = Quaternion.Euler(0f, fromRot.eulerAngles.y, 0f);
-        for (float t = 0f; t < 1f; t += Time.deltaTime / getUpTime)
-        {
-            rb.MovePosition(Vector3.Lerp(fromPos, toPos, t));
-            rb.MoveRotation(Quaternion.Slerp(fromRot, toRot, t));
-            yield return null;
-        }
-        rb.MovePosition(toPos);
-        rb.MoveRotation(toRot);
+        ragdoll.StandUp(getUpTime, standHeight);
+        yield return new WaitForSeconds(getUpTime);
         down = false;
     }
 }

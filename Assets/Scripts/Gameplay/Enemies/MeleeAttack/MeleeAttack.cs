@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -11,6 +12,8 @@ public class MeleeAttack : MonoBehaviour
     [SerializeField] float damage = 10f;
     [SerializeField] float windUp = 1f;
 
+    public event Action AttackStarted;
+
     KinematicMover mover;
     Knockdown knockdown;
     bool attacking;
@@ -19,6 +22,13 @@ public class MeleeAttack : MonoBehaviour
     {
         mover = GetComponent<KinematicMover>();
         knockdown = GetComponent<Knockdown>();
+    }
+
+    // Disabled mid-swing (death): drop the swing so it never lands.
+    void OnDisable()
+    {
+        StopAllCoroutines();
+        attacking = false;
     }
 
     void Update()
@@ -30,6 +40,7 @@ public class MeleeAttack : MonoBehaviour
     {
         attacking = true;
         mover.enabled = false;
+        AttackStarted?.Invoke();
         yield return new WaitForSeconds(windUp);
         mover.enabled = true;
         attacking = false;

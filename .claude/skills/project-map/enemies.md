@@ -1,12 +1,17 @@
 # Enemies (zombies) & base
 
-Scene: `[GAME_LOOP]/Enemies/Enemy_1..3` (capsule primitives, kinematic `Rigidbody`), prefab `Assets/Resources/Prefabs/Enemy.prefab`.
-Each enemy: `Health, ImpactSensor, ImpactDamage, Knockdown, KinematicMover, ObjectiveSequence, TargetDetector, ChaseLeash, EnemyBrain, MeleeAttack` + child `HealthBar` (Background/Fill quads).
+Prefab `Assets/Resources/Prefabs/Zombie_Basic.prefab` (was `Enemy.prefab`, same GUID), spawned by `WaveSpawner`. Scene `[GAME_LOOP]/Enemies/Enemy_1..3` are inactive instances of it.
+Root: capsule collider (h 2, pivot at center), kinematic `Rigidbody`, `Health` (destroyOnDeath off), `ImpactSensor, ImpactDamage, Knockdown, KinematicMover, ObjectiveSequence, TargetDetector, ChaseLeash, EnemyBrain, MeleeAttack, EnemyAnimator, EnemyDeath, CorpseSink, Ragdoll, GroundEmerge` (GroundEmerge must stay **last**: its OnEnable runs after the others reset) + children `HealthBar` (Background/Fill quads) and `Model` (Zombie_Basic.fbx at y -1, scale 1.6, `Animator` with `Resources/Animations/Zombie_Basic.controller`, no root motion). Prefab bones are saved in the Idle pose.
+Ragdoll bodies on bones (Rigidbody + collider + `CharacterJoint`, kinematic with colliders off while animated): Hips (free), Torso, Head, UpperArm/LowerArm/UpperLeg/LowerLeg/Foot .L/.R, total 72 kg. Rig quirk: `UpperLeg` is a child of `Body` (not Hips) and `Foot` of `Root` (IK rig), so feet have their own bodies jointed to LowerLeg. All bone colliders ignore each other.
 
 Base: `[GAME_LOOP]/Base` (prefab `Prefabs/Base.prefab`) → `Gate` [Health] then `Flag` [Health], each with a `HealthBar`.
 
 ## Flow
 `TargetDetector` (player within 8 m, lost beyond 12 m) → `EnemyBrain` sets `KinematicMover.Target` = player if detected, else `ObjectiveSequence.Current` (first non-destroyed of Gate, Flag) → `MeleeAttack` hits whatever `mover.Target` is.
+
+## Death, corpses, waves, pool
+`Health.Died` → `EnemyDeath` disables its `disableOnDeath` list (AI/sensor components, **not** Knockdown), hides `HealthBar`; `Knockdown` drops the body into ragdoll for good (the killing hit, delivered in the same `Hit` event after `ImpactDamage`, still pushes the corpse). Corpses are physical: gravity gun can grab limbs. Corpse stays until the wave ends.
+`WaveSpawner` (`Waves/`, config `Resources/Configs/WaveConfig.asset`, HUD `WaveTimerHud`) spawns via `PrefabPool.Get`, waits until all spawned `Health.IsDead`, then calls `CorpseSink.Sink()` (random delay ≤1 s, `Ragdoll.Freeze()`, sinks 2 m over 3 s, `PrefabPool.Release`). Reuse: `EnemyDeath.OnEnable` re-enables everything; Health/ImpactSensor/Knockdown/EnemyAnimator/Ragdoll reset in `OnEnable`; MeleeAttack/Knockdown/ChaseLeash clean up in `OnDisable`. `ImpactSensor`/`Knockdown` ignore hits while disabled (collision messages reach disabled scripts).
 
 ## Scripts (`Assets/Scripts/Gameplay/...`)
 
@@ -16,13 +21,16 @@ Base: `[GAME_LOOP]/Base` (prefab `Prefabs/Base.prefab`) → `Gate` [Health] then
 | `Enemies/Detection/TargetDetector.cs` | Finds object by `targetTag` ("Player") once in Start; hysteresis detect/lose radius; `Ignore(seconds)` |
 | `Enemies/Detection/ChaseLeash.cs` | If chasing drags enemy > 6 m off the segment chaseStart→objective, ignore player for 5 s (player can't kite them away from the base) |
 | `Enemies/Objective/ObjectiveSequence.cs` | `Current` = first non-null in `objectives[]`; advances because `Health` destroys objects at 0 |
-| `Enemies/Movement/KinematicMover.cs` | Straight-line walk (2.5 m/s) to nearest point of target's collider, stops at 1.2 m. No pathfinding (shortcut; NavMesh if walls matter). Paused while knocked down |
-| `Enemies/MeleeAttack/MeleeAttack.cs` | Target within `range` 1.8 and frontal cone `angle` 45° → freeze mover for `windUp` 1 s → 10 dmg if still in range (dodgeable). Damage via `GetComponentInParent<Health>` |
+| `Enemies/Movement/KinematicMover.cs` | Straight-line walk (prefab 3.5 m/s, matches Run_Arms clip ≈3.4 m/s; Walk clip fits only ≈1.3) to nearest point of target's collider, stops at 1.2 m. No pathfinding (shortcut; NavMesh if walls matter). Paused while knocked down |
+| `Enemies/MeleeAttack/MeleeAttack.cs` | `AttackStarted` event at wind-up start. Target within `range` 1.8 and frontal cone `angle` 45° → freeze mover for `windUp` 1 s → 10 dmg if still in range (dodgeable). Damage via `GetComponentInParent<Health>` |
+| `Enemies/Animation/EnemyAnimator.cs` | Sets Animator `Speed` from body's planar velocity; `Attack` trigger on `MeleeAttack.AttackStarted`. Controller: Idle ⇄ Run (Run_Arms clip, Speed 0.2), Any → Attack (Punch clip) → Idle; `Crawl` state with no transitions (played by GroundEmerge). No death animation (ragdoll) |
+| `Enemies/Spawn/GroundEmerge.cs` | Every (re)spawn: AI (`disableWhileEmerging`) + capsule off, root starts `depth` 1 m below, plays Crawl and crossfades to Idle while rising over `duration` 0.5 s; then AI/capsule on. First frame parks the body 2 m deeper because the child Animator isn't running yet in the root's OnEnable |
+| `Enemies/Ragdoll/Ragdoll.cs` | `Enable()` bones → physics (capsule + Animator off); `Push(point, impulse)` velocity kick clamped to `maxPushSpeed` 8 m/s (impulse off a kinematic capsule ≈ 2·m·v); `StandUp(time, y)` moves root under hips and blends fallen pose → animation in world space (Update restores rest local pose each blend frame because clips don't key every bone position, esp. free Hips); `Freeze()` for sinking. Kinematic bones must not interpolate (they'd stick in place) |
 | `Enemies/ImpactDamage/ImpactDamage.cs` | Hit force ≥ 300 N → damage = force × 0.01 |
-| `Enemies/Knockdown/Knockdown.cs` | Force ≥ 2500 N → body becomes dynamic, tipped at top; after 3 s lerps back upright (0.6 s). `IsDown` read by mover/attack. Assumes flat ground |
+| `Enemies/Knockdown/Knockdown.cs` | Force ≥ 2500 N → `Ragdoll.Enable` + `Push`; after 3 s `StandUp` (0.6 s blend). On `Health.Died` falls for good. `IsDown` read by mover/attack. standHeight = spawn y (flat ground) |
 | `Common/Impact/ImpactSensor.cs` | `OnCollisionEnter` from other rigidbodies → `Hit(collision, force)`; force = hitter's share × impulse / dt. Tracks own velocity from position (kinematic). Ignores hitters slower than 2.8 m/s |
 | `Common/Health/Health.cs` | `max` HP, `TakeDamage`, `Changed` event, **Destroy at 0** |
-| `Common/Health/HealthBar.cs` | World-space bar, scales Fill on X from left, billboards to camera, keeps fixed height above parent even when lying down |
+| `Common/Health/HealthBar.cs` | World-space bar, scales Fill on X from left, billboards to camera, keeps fixed height above parent; optional `follow` (zombie: Hips) for horizontal position |
 
 ## Assets
-Zombie meshes `Resources/Characters/Meshes/Zombie_{Basic,Chubby,Ribcage,Arm}.fbx`, texture `Characters/Textures/Zombie_Atlas.png` — imported, **not yet used** on enemies. Material `Resources/Materials/Enemy.mat`.
+Zombie meshes `Resources/Characters/Meshes/Zombie_{Basic,Chubby,Ribcage,Arm}.fbx` (Generic rig, no avatar, ~1/100 scale children; embedded `Atlas` URP material already uses `Zombie_Atlas.png`). Clips `CharacterArmature|{Idle,Walk,Run,Punch,HitReact,Death,...}`; Basic has Idle/Run_Arms/Crawl loopTime on. Heights: Basic 1.2 m, Arm 1.45, Chubby 1.5, Ribcage 0.93. Only Basic is used so far.

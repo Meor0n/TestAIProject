@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Runs the waves from a WaveConfig: waits firstWaveDelay, spawns a wave at random spawn points,
-// waits until every zombie of it is dead, takes a break, then the next wave.
+// waits until every zombie of it is dead, sinks the corpses, takes a break, then the next wave. Zombies come from PrefabPool.
 public class WaveSpawner : MonoBehaviour
 {
     [SerializeField] WaveConfig config;
     [SerializeField] Transform[] spawnPoints;
     [SerializeField] Transform[] objectives;
 
-    readonly List<GameObject> alive = new();
+    readonly List<Health> spawned = new(); // current wave, dead ones stay until the wave ends
 
     float nextWaveAt;
 
@@ -36,16 +36,18 @@ public class WaveSpawner : MonoBehaviour
                     yield return new WaitForSeconds(config.spawnInterval);
                 }
 
-            yield return new WaitUntil(() => alive.TrueForAll(z => z == null));
-            alive.Clear();
+            yield return new WaitUntil(() => spawned.TrueForAll(z => z.IsDead));
+            foreach (Health z in spawned)
+                if (z.TryGetComponent(out CorpseSink sink)) sink.Sink();
+            spawned.Clear();
         }
     }
 
     void Spawn(GameObject prefab)
     {
         Transform point = spawnPoints[Random.Range(0, spawnPoints.Length)];
-        GameObject zombie = Instantiate(prefab, point.position, point.rotation);
+        GameObject zombie = PrefabPool.Get(prefab, point.position, point.rotation);
         if (zombie.TryGetComponent(out ObjectiveSequence sequence)) sequence.SetObjectives(objectives);
-        alive.Add(zombie);
+        spawned.Add(zombie.GetComponent<Health>());
     }
 }

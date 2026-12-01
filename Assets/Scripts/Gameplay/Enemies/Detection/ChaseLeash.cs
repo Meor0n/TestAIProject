@@ -19,6 +19,8 @@ public class ChaseLeash : MonoBehaviour
         objectives = GetComponent<ObjectiveSequence>();
     }
 
+    void OnDisable() => chaseStart = null;
+
     void Update()
     {
         Transform objective = objectives.Current;

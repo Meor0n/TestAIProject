@@ -14,7 +14,7 @@ Read only the file for the system you touch:
 |---|---|---|
 | Player: input, move, jump, look, HP HUD | [player.md](player.md) | `Common/Input/PlayerInputReader`, `Gameplay/Player/{Movement,Jump,Look}` |
 | Gravity gun (grab, throw, shoot) + cart facing | [gravity-gun.md](gravity-gun.md) | `Gameplay/Player/GravityGun`, `Gameplay/Cart/FaceHolder` |
-| Enemies: AI, movement, attack, damage, knockdown | [enemies.md](enemies.md) | `Gameplay/Enemies/*`, `Gameplay/Common/{Health,Impact}` |
+| Enemies: AI, movement, attack, damage, knockdown, death/corpses, waves, pool | [enemies.md](enemies.md) | `Gameplay/Enemies/*`, `Gameplay/Common/{Health,Impact}` |
 | Economy: wallet, valuables, sell zone, upgrades | [economy.md](economy.md) | `Gameplay/Player/{Wallet,Upgrades}`, `Gameplay/Valuables/Sell` |
 | Scene layout, prefabs, assets, city | [scene-and-assets.md](scene-and-assets.md) | — |
 | Unity CLI workflow, testing in play mode, history | [workflow.md](workflow.md) | — |
@@ -23,7 +23,8 @@ Script paths above are relative to `Assets/Scripts/`.
 
 ## Cross-system contracts (read before changing shared code)
 
-- `Health` (`Gameplay/Common/Health`) is used by player, enemies, Gate and Flag. At 0 HP it **destroys the GameObject** — `ObjectiveSequence` relies on that to advance Gate → Flag. Player death = player destroyed (no game-over yet).
+- `Health` (`Gameplay/Common/Health`) is used by player, enemies, Gate and Flag. At 0 HP it raises `Died`; with `destroyOnDeath` (default true: player, Gate, Flag) it **destroys the GameObject** — `ObjectiveSequence` relies on that to advance Gate → Flag. Zombies have it off: they become corpses (`EnemyDeath`). HP resets in `OnEnable`. Player death = player destroyed (no game-over yet).
+- Zombies are pooled (`Common/Pool/PrefabPool`): `Get` activates a parked instance, `Release` deactivates it. Every stateful enemy component must reset in `OnEnable`/`OnDisable`, not `Awake`.
 - `ImpactSensor.Hit(Collision, force)` feeds both `ImpactDamage` and `Knockdown`.
 - `PlayerInputReader.Blocked` mutes all gameplay input while the upgrade menu is open. All player scripts read input only through it.
 - Upgrades call setters through inspector UnityEvents (`StatUpgrade.apply`) — renaming `SetRange`, `SetMaxLiftMass`, `SetSpeedMultiplier` silently breaks the wiring.
@@ -31,7 +32,7 @@ Script paths above are relative to `Assets/Scripts/`.
 
 ## Not implemented yet (don't assume they exist)
 
-Waves / wave timer (discussed in a past chat, no code in repo), game over / win, enemy spawning, coin rewards for kills, save/load, audio, animations (zombie FBX meshes exist but enemies are capsules), NavMesh (package installed, unused).
+Game over / win, enemy spawning, coin rewards for kills, save/load, audio, hit animations, zombie types other than Basic, NavMesh (package installed, unused).
 
 ## Keep this map current
 
