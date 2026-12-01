@@ -6256,7 +6256,7 @@ Transform:
   m_GameObject: {fileID: 219922878}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
-  m_LocalPosition: {x: -65, y: 1.1, z: 118}
+  m_LocalPosition: {x: -64.84, y: 1.1, z: 147.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6305,7 +6305,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   max: 100
-  destroyOnDeath: 1
+  destroyOnDeath: 0
 --- !u!114 &219922891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15589,6 +15589,56 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 633983080}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &635983125
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 635983126}
+  - component: {fileID: 635983127}
+  m_Layer: 0
+  m_Name: GameOver
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &635983126
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 635983125}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 915126738}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &635983127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 635983125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0392679f85f46c14290ba6bd270e6933, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  loseOnDeath:
+  - {fileID: 219922890}
+  - {fileID: 1412145608}
+  input: {fileID: 219922882}
+  disableOnLose:
+  - {fileID: 1730363999}
 --- !u!1001 &636478604
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18718,7 +18768,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &802994362
 Transform:
   m_ObjectHideFlags: 0
@@ -21310,7 +21360,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &894994663
 Transform:
   m_ObjectHideFlags: 0
@@ -21851,7 +21901,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 635983126}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &918928354
@@ -27292,7 +27343,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1216670667
 Transform:
   m_ObjectHideFlags: 0
@@ -31436,6 +31487,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a963eea7d43718344ab8269a0efdd9c2, type: 3}
   m_PrefabInstance: {fileID: 1410481341}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1412145608 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7523588754966288289, guid: 2045eb4eb77ee9a4d85afd4bdb4c02df, type: 3}
+  m_PrefabInstance: {fileID: 29411367}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b1d775cde4ea654791acc7a5b996e85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1414488471
 GameObject:
   m_ObjectHideFlags: 0
@@ -35548,7 +35610,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1601185552
 Transform:
   m_ObjectHideFlags: 0

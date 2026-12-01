@@ -23,7 +23,8 @@ Script paths above are relative to `Assets/Scripts/`.
 
 ## Cross-system contracts (read before changing shared code)
 
-- `Health` (`Gameplay/Common/Health`) is used by player, enemies, Gate and Flag. At 0 HP it raises `Died`; with `destroyOnDeath` (default true: player, Gate, Flag) it **destroys the GameObject** — `ObjectiveSequence` relies on that to advance Gate → Flag. Zombies have it off: they become corpses (`EnemyDeath`). HP resets in `OnEnable`. Player death = player destroyed (no game-over yet).
+- `Health` (`Gameplay/Common/Health`) is used by player, enemies, Gate and Flag. At 0 HP it raises `Died`; with `destroyOnDeath` (default true: Gate, Flag) it **destroys the GameObject** — `ObjectiveSequence` relies on that to advance Gate → Flag. Zombies have it off: they become corpses (`EnemyDeath`). Player has it off too (Main Camera is a child of Player/Head). HP resets in `OnEnable`.
+- Lose: `Common/GameOver/GameOver` on `[UI]/GameOver` listens to `Died` of `loseOnDeath` (Player, Flag) → `Time.timeScale = 0`, `input.Blocked`, disables `disableOnLose` (UpgradeMenu), frees cursor, draws a Hud panel `GAME OVER` + reason + `RESTART` (reload active scene, timeScale 1) / `QUIT` (stops play mode in Editor, `Application.Quit` in a build).
 - Zombies are pooled (`Common/Pool/PrefabPool`): `Get` activates a parked instance, `Release` deactivates it. Every stateful enemy component must reset in `OnEnable`/`OnDisable`, not `Awake`.
 - `ImpactSensor.Hit(Collision, force)` feeds both `ImpactDamage` and `Knockdown`. `ImpactDamage` multiplies by the hitter's `SpinCharge.DamageMultiplier`.
 - `PlayerInputReader.Blocked` mutes all gameplay input while the upgrade menu is open. All player scripts read input only through it.
@@ -32,7 +33,7 @@ Script paths above are relative to `Assets/Scripts/`.
 
 ## Not implemented yet (don't assume they exist)
 
-Game over / win, enemy spawning, coin rewards for kills (zombies drop a sellable GoldTrashBag instead), save/load, audio, hit animations, zombie types other than Basic, NavMesh (package installed, unused).
+Win screen, coin rewards for kills (zombies drop a sellable GoldTrashBag instead), save/load, audio, hit animations, zombie types other than Basic, NavMesh (package installed, unused).
 
 ## Keep this map current
 

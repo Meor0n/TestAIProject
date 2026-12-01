@@ -9,6 +9,8 @@
 - `unity cmd` with no args lists all commands.
 - Write eval scripts in the session scratchpad, not the project.
 - **Gotcha:** an eval sent around play-mode start/stop can time out (30 s) and still run *later in edit mode*; a later `SaveOpenScenes` then bakes its test hacks into the scene (happened: GravityGun disabled, box made kinematic). Play-mode probes that mutate objects must start with `if (!Application.isPlaying) return "abort";`.
+- After `recompile` or `cmd start` the Pipeline server is unreachable for a while (domain reload): `recompile` may return 400 and `eval` `PIPELINE_UNREACHABLE`. Wait until `unity status` shows `ready`, then retry.
+- `eval --file` resolves relative paths against the project, so pass the scratchpad file by absolute path.
 - Scene edits made via eval must be saved (EditorSceneManager.SaveOpenScenes) or they are lost.
 
 ## Conventions (from CLAUDE.md + past sessions)
@@ -26,4 +28,5 @@
 6. `TAI_UpgradeSystem` — coins, upgrades, cart, valuables, sell zone, aim-assist grab fix
 7. `[DEV]` — health bar fix, player Health + zombie attacks on player, zombie textures
 8. Waves + wave timer UI; then styled HUD (`Common/UI/Hud`, heart HP, coins, wave pill, FIGHT banner).
+9. Loot from zombies, sell zone VFX; zombies detour around cars/containers (`KinematicMover` + `HeavyPusher`); lose screen (`GameOver`: player 0 HP or Flag destroyed → Restart / Quit).
 - Screenshot in play mode: eval `ScreenCapture.CaptureScreenshot("<abs scratchpad path>.png")`, then Read the png.

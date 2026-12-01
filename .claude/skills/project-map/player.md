@@ -22,4 +22,4 @@ Components on Player: `PlayerInputReader, RigidbodyMovement, RigidbodyJump, Mous
 
 `Assets/Settings/Inputs/InputSystem_Actions.inputactions` exists (template) but is **not used** — input is legacy `Input`.
 
-Player has `Health` → enemies damage it via `MeleeAttack`. At 0 HP the Player GameObject is destroyed (no respawn / game over).
+Player has `Health` → enemies damage it via `MeleeAttack`. At 0 HP it is **not** destroyed (`destroyOnDeath` off, Main Camera is its child); `GameOver` pauses the game and shows the lose screen (see SKILL.md). No respawn.
