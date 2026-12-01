@@ -181,6 +181,16 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 252699911841104750, guid: 2045eb4eb77ee9a4d85afd4bdb4c02df, type: 3}
   m_PrefabInstance: {fileID: 29411367}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &29411369 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1505898680610752414, guid: 2045eb4eb77ee9a4d85afd4bdb4c02df, type: 3}
+  m_PrefabInstance: {fileID: 29411367}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &29411370 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7685378499261843855, guid: 2045eb4eb77ee9a4d85afd4bdb4c02df, type: 3}
+  m_PrefabInstance: {fileID: 29411367}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &142758799
 GameObject:
   m_ObjectHideFlags: 0
@@ -312,7 +322,7 @@ GameObject:
   - component: {fileID: 219922879}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1670,6 +1680,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy_2
       objectReference: {fileID: 0}
+    - target: {fileID: 4825198920768684927, guid: 15346d207565fed4b960555ca43ebb35, type: 3}
+      propertyPath: objectives.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4825198920768684927, guid: 15346d207565fed4b960555ca43ebb35, type: 3}
+      propertyPath: 'objectives.Array.data[0]'
+      value: 
+      objectReference: {fileID: 29411370}
+    - target: {fileID: 4825198920768684927, guid: 15346d207565fed4b960555ca43ebb35, type: 3}
+      propertyPath: 'objectives.Array.data[1]'
+      value: 
+      objectReference: {fileID: 29411369}
     - target: {fileID: 8877453859495701716, guid: 15346d207565fed4b960555ca43ebb35, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1767,6 +1789,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy_1
       objectReference: {fileID: 0}
+    - target: {fileID: 4825198920768684927, guid: 15346d207565fed4b960555ca43ebb35, type: 3}
+      propertyPath: objectives.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4825198920768684927, guid: 15346d207565fed4b960555ca43ebb35, type: 3}
+      propertyPath: 'objectives.Array.data[0]'
+      value: 
+      objectReference: {fileID: 29411370}
+    - target: {fileID: 4825198920768684927, guid: 15346d207565fed4b960555ca43ebb35, type: 3}
+      propertyPath: 'objectives.Array.data[1]'
+      value: 
+      objectReference: {fileID: 29411369}
     - target: {fileID: 8877453859495701716, guid: 15346d207565fed4b960555ca43ebb35, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4
@@ -1829,6 +1863,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy_3
       objectReference: {fileID: 0}
+    - target: {fileID: 4825198920768684927, guid: 15346d207565fed4b960555ca43ebb35, type: 3}
+      propertyPath: objectives.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4825198920768684927, guid: 15346d207565fed4b960555ca43ebb35, type: 3}
+      propertyPath: 'objectives.Array.data[0]'
+      value: 
+      objectReference: {fileID: 29411370}
+    - target: {fileID: 4825198920768684927, guid: 15346d207565fed4b960555ca43ebb35, type: 3}
+      propertyPath: 'objectives.Array.data[1]'
+      value: 
+      objectReference: {fileID: 29411369}
     - target: {fileID: 8877453859495701716, guid: 15346d207565fed4b960555ca43ebb35, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4
