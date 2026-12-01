@@ -12,6 +12,7 @@ public class KinematicMover : MonoBehaviour
 
     Rigidbody rb;
     Knockdown knockdown;
+    HeavyPusher pusher;
     Transform target;
     Collider targetCollider;
 
@@ -30,6 +31,7 @@ public class KinematicMover : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         knockdown = GetComponent<Knockdown>();
+        pusher = GetComponent<HeavyPusher>();
     }
 
     void FixedUpdate()
@@ -44,6 +46,7 @@ public class KinematicMover : MonoBehaviour
         Vector3 dir = to / distance;
         rb.MoveRotation(Quaternion.RotateTowards(rb.rotation, Quaternion.LookRotation(dir), turnSpeed * Time.fixedDeltaTime));
         float step = Mathf.Min(speed * Time.fixedDeltaTime, distance - stopDistance);
+        if (step > 0f && pusher != null) step = pusher.Limit(dir, step);
         if (step > 0f) rb.MovePosition(rb.position + dir * step);
     }
 }

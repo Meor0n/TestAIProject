@@ -167,6 +167,7 @@ GameObject:
   - component: {fileID: 5690947039482046799}
   - component: {fileID: 8775551759696499208}
   - component: {fileID: 6813012532431155683}
+  - component: {fileID: 2470096642397943716}
   - component: {fileID: 3123883083080918278}
   m_Layer: 0
   m_Name: Zombie_Basic
@@ -383,6 +384,7 @@ MonoBehaviour:
   angle: 45
   damage: 10
   windUp: 1
+  swingTime: 0.38
 --- !u!114 &8360463333899369744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -479,6 +481,22 @@ MonoBehaviour:
   scaleRange: {x: 0.3, y: 0.7}
   towardCamera: 0.4
   lifetime: 1
+--- !u!114 &2470096642397943716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4023876545479186057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 505f60f4937875547a01c79e761445cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  heavyMass: 50
+  pushForce: 300
+  maxPushSpeed: 1.1
+  skin: 0.05
 --- !u!114 &3123883083080918278
 MonoBehaviour:
   m_ObjectHideFlags: 0
