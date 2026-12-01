@@ -10,6 +10,7 @@ public class HealthBar : MonoBehaviour
 
     void Awake() => height = transform.localPosition.y;
     void OnEnable() { health.Changed += Refresh; Refresh(health); }
+    void Start() => Refresh(health); // OnEnable can run before Health.Awake sets Current, leaving the bar empty
     void OnDisable() => health.Changed -= Refresh;
 
     void Refresh(Health h)
