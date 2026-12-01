@@ -9,12 +9,18 @@ public class KinematicMover : MonoBehaviour
     [SerializeField] float speed = 2.5f;
     [SerializeField] float turnSpeed = 360f;
     [SerializeField] float stopDistance = 1.2f;
+    [SerializeField] float detourDelay = 1.5f;  // s stuck at a heavy body (car) before walking around it
+    [SerializeField] float detourProbe = 0.6f;  // m ahead checked to decide the way is clear again
+    [SerializeField] float detourExtra = 0.75f; // s of extra sidestep after the way clears
 
     Rigidbody rb;
     Knockdown knockdown;
     HeavyPusher pusher;
     Transform target;
     Collider targetCollider;
+    float blockedTime;
+    float detourLeft;
+    int detourSide; // 0 = straight, ±1 = sidestepping left/right of the target direction
 
     public Transform Target
     {
@@ -34,6 +40,13 @@ public class KinematicMover : MonoBehaviour
         pusher = GetComponent<HeavyPusher>();
     }
 
+    // pooled: a respawned zombie starts walking straight
+    void OnEnable()
+    {
+        blockedTime = 0f;
+        detourSide = 0;
+    }
+
     void FixedUpdate()
     {
         if (target == null || (knockdown != null && knockdown.IsDown)) return;
@@ -44,9 +57,32 @@ public class KinematicMover : MonoBehaviour
         if (distance < 0.01f) return;
 
         Vector3 dir = to / distance;
-        rb.MoveRotation(Quaternion.RotateTowards(rb.rotation, Quaternion.LookRotation(dir), turnSpeed * Time.fixedDeltaTime));
+        Vector3 move = dir;
+        if (detourSide != 0)
+        {
+            // sidestep along the obstacle until the straight way is clear, then a bit more so it doesn't clip the corner
+            if (pusher.IsBlocked(dir, detourProbe)) detourLeft = detourExtra;
+            else detourLeft -= Time.fixedDeltaTime;
+            if (detourLeft > 0f) move = Vector3.Cross(dir, Vector3.up) * detourSide;
+            else detourSide = 0;
+        }
+
+        rb.MoveRotation(Quaternion.RotateTowards(rb.rotation, Quaternion.LookRotation(move), turnSpeed * Time.fixedDeltaTime));
         float step = Mathf.Min(speed * Time.fixedDeltaTime, distance - stopDistance);
-        if (step > 0f && pusher != null) step = pusher.Limit(dir, step);
-        if (step > 0f) rb.MovePosition(rb.position + dir * step);
+        if (step > 0f && pusher != null)
+        {
+            float wanted = step;
+            step = pusher.Limit(move, step);
+            blockedTime = step < wanted * 0.5f ? blockedTime + Time.fixedDeltaTime : 0f;
+            if (blockedTime > detourDelay && pusher.Blocker != null)
+            {
+                blockedTime = 0f;
+                detourLeft = detourExtra;
+                // first detour: go the side away from the obstacle's centre; stuck again while sidestepping: flip
+                Vector3 toBlocker = pusher.Blocker.worldCenterOfMass - rb.position;
+                detourSide = detourSide == 0 ? (Vector3.Cross(dir, toBlocker).y >= 0f ? 1 : -1) : -detourSide;
+            }
+        }
+        if (step > 0f) rb.MovePosition(rb.position + move * step);
     }
 }
