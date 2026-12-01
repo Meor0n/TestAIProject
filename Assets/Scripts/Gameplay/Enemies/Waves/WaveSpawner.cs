@@ -13,12 +13,25 @@ public class WaveSpawner : MonoBehaviour
     readonly List<Health> spawned = new(); // current wave, dead ones stay until the wave ends
 
     float nextWaveAt;
+    int waveSize;
 
     public int CurrentWave { get; private set; }
     public int WaveCount => config.waves.Length;
     public bool HasNextWave => CurrentWave < WaveCount;
     // Seconds until the next wave starts; 0 while a wave is running.
     public float TimeToNextWave => Mathf.Max(0f, nextWaveAt - Time.time);
+    public bool InWave { get; private set; }
+
+    // Zombies of the current wave not killed yet, including those still to spawn.
+    public int ZombiesLeft
+    {
+        get
+        {
+            int left = waveSize;
+            foreach (Health z in spawned) if (z.IsDead) left--;
+            return left;
+        }
+    }
 
     IEnumerator Start()
     {
@@ -28,6 +41,9 @@ public class WaveSpawner : MonoBehaviour
             nextWaveAt = Time.time + delay;
             yield return new WaitForSeconds(delay);
             CurrentWave = i + 1;
+            InWave = true;
+            waveSize = 0;
+            foreach (WaveConfig.Group group in config.waves[i].groups) waveSize += group.count;
 
             foreach (WaveConfig.Group group in config.waves[i].groups)
                 for (int n = 0; n < group.count; n++)
@@ -40,6 +56,7 @@ public class WaveSpawner : MonoBehaviour
             foreach (Health z in spawned)
                 if (z.TryGetComponent(out CorpseSink sink)) sink.Sink();
             spawned.Clear();
+            InWave = false;
         }
     }
 

@@ -3,7 +3,7 @@
 Scene: `[GAME_LOOP]/Player` (tag `Player`), capsule primitive + `Rigidbody` + `CapsuleCollider`.
 Children: `Head` [DamageShake] → `Main Camera`, `DamageVignette` (→ `GravityGun`), `Upgrades` (see [economy.md](economy.md)).
 
-Components on Player: `PlayerInputReader, RigidbodyMovement, RigidbodyJump, MouseLook, Wallet, Health, HealthHud`.
+Components on Player: `PlayerInputReader, RigidbodyMovement, RigidbodyJump, MouseLook, Wallet, Health, HealthHud, WalletHud, CrosshairHud`.
 
 ## Scripts (`Assets/Scripts/...`)
 
@@ -17,7 +17,8 @@ Components on Player: `PlayerInputReader, RigidbodyMovement, RigidbodyJump, Mous
 | `Gameplay/Player/ViewSway/StrafeTilt.cs` | Rolls its transform toward sideways velocity | Camera 2°, gun 5° |
 | `Gameplay/Player/HitFeedback/DamageShake.cs` | On `Health.Damaged` one tilt-and-return of its rotation (x·e^(1-x) curve, 0.15°/dmg, max 2.5°) | On `Head`; works because MouseLook overwrites Head rotation every Update and shake is applied in LateUpdate |
 | `Gameplay/Player/HitFeedback/DamageVignette.cs` | On `Health.Damaged` raises the weight of its global `Volume` (priority 10, profile `Resources/Configs/DamageVignetteProfile.asset`: bruise-purple/red vignette), fades 1.5/s | Child `Player/DamageVignette` |
-| `Gameplay/Common/Health/HealthHud.cs` | IMGUI label `HP: N` at (10,35) | World-space HealthBar is invisible in first person, hence this |
+| `Gameplay/Player/Crosshair/CrosshairHud.cs` | Screen-center crosshair (4 bars + dot, white with dark outline, via `Hud.Box`) | Hidden while `PlayerInputReader.Blocked` (shop open) |
+| `Gameplay/Common/Health/HealthHud.cs` | Bottom-left `Hud.Panel` with heart icon + red HP bar (white trail shrinks after damage) + `cur / max` | World-space HealthBar is invisible in first person, hence this. Uses `Health.Max` |
 
 `Assets/Settings/Inputs/InputSystem_Actions.inputactions` exists (template) but is **not used** — input is legacy `Input`.
 

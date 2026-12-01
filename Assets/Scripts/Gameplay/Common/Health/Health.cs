@@ -8,6 +8,7 @@ public class Health : MonoBehaviour
     [SerializeField] bool destroyOnDeath = true;
 
     public float Current { get; private set; }
+    public float Max => max;
     public float Normalized => Current / max;
     public bool IsDead => Current <= 0f;
     public event Action<Health> Changed;
