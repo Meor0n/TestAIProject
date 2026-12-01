@@ -4687,6 +4687,7 @@ GameObject:
   m_Component:
   - component: {fileID: 142758800}
   - component: {fileID: 142758801}
+  - component: {fileID: 142758802}
   m_Layer: 0
   m_Name: GravityGun
   m_TagString: Untagged
@@ -4738,6 +4739,24 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   debugLog: 1
+--- !u!114 &142758802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 142758799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c0ca76ef613b4741b473d867225d012, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gun: {fileID: 142758801}
+  aim: {fileID: 330585546}
+  turns: 2
+  centerFollow: 3
+  minRadius: 2
+  idleReset: 0.5
 --- !u!1001 &144091366
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16574,6 +16593,77 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 63fd5d5fc84256d49848416a8b00cc1c, type: 3}
   m_PrefabInstance: {fileID: 502417699}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &503271883
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 894994663}
+    m_Modifications:
+    - target: {fileID: 8810918448275700003, guid: 86f4b724e779c9846852a823e586eeac, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8810918448275700003, guid: 86f4b724e779c9846852a823e586eeac, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8810918448275700003, guid: 86f4b724e779c9846852a823e586eeac, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8810918448275700003, guid: 86f4b724e779c9846852a823e586eeac, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8810918448275700003, guid: 86f4b724e779c9846852a823e586eeac, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8810918448275700003, guid: 86f4b724e779c9846852a823e586eeac, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8810918448275700003, guid: 86f4b724e779c9846852a823e586eeac, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8810918448275700003, guid: 86f4b724e779c9846852a823e586eeac, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8810918448275700003, guid: 86f4b724e779c9846852a823e586eeac, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8810918448275700003, guid: 86f4b724e779c9846852a823e586eeac, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9130179985473553828, guid: 86f4b724e779c9846852a823e586eeac, type: 3}
+      propertyPath: m_Name
+      value: VFX_SpinSwirl
+      objectReference: {fileID: 0}
+    - target: {fileID: 9130179985473553828, guid: 86f4b724e779c9846852a823e586eeac, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 86f4b724e779c9846852a823e586eeac, type: 3}
+--- !u!4 &503271884 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8810918448275700003, guid: 86f4b724e779c9846852a823e586eeac, type: 3}
+  m_PrefabInstance: {fileID: 503271883}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &503271885 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9130179985473553828, guid: 86f4b724e779c9846852a823e586eeac, type: 3}
+  m_PrefabInstance: {fileID: 503271883}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &503310841
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27132,6 +27222,7 @@ GameObject:
   - component: {fileID: 894994666}
   - component: {fileID: 894994665}
   - component: {fileID: 894994664}
+  - component: {fileID: 894994668}
   m_Layer: 0
   m_Name: PhysBox_1kg
   m_TagString: Untagged
@@ -27151,7 +27242,8 @@ Transform:
   m_LocalPosition: {x: -83.65, y: 3.1, z: 156.4}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 503271884}
   m_Father: {fileID: 1996130887}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &894994664
@@ -27255,6 +27347,24 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 894994662}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &894994668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 894994662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4005cade174ca7843ba8a7e057568e72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spearScale: {x: 0.45, y: 0.45, z: 2.2}
+  scaleTime: 0.08
+  spinSpeed: 1080
+  shotSpeedMultiplier: 2.5
+  damageMultiplier: 3
+  swirl: {fileID: 503271885}
 --- !u!1001 &897660681
 PrefabInstance:
   m_ObjectHideFlags: 0

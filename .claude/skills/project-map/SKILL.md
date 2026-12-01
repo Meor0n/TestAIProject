@@ -25,7 +25,7 @@ Script paths above are relative to `Assets/Scripts/`.
 
 - `Health` (`Gameplay/Common/Health`) is used by player, enemies, Gate and Flag. At 0 HP it raises `Died`; with `destroyOnDeath` (default true: player, Gate, Flag) it **destroys the GameObject** — `ObjectiveSequence` relies on that to advance Gate → Flag. Zombies have it off: they become corpses (`EnemyDeath`). HP resets in `OnEnable`. Player death = player destroyed (no game-over yet).
 - Zombies are pooled (`Common/Pool/PrefabPool`): `Get` activates a parked instance, `Release` deactivates it. Every stateful enemy component must reset in `OnEnable`/`OnDisable`, not `Awake`.
-- `ImpactSensor.Hit(Collision, force)` feeds both `ImpactDamage` and `Knockdown`.
+- `ImpactSensor.Hit(Collision, force)` feeds both `ImpactDamage` and `Knockdown`. `ImpactDamage` multiplies by the hitter's `SpinCharge.DamageMultiplier`.
 - `PlayerInputReader.Blocked` mutes all gameplay input while the upgrade menu is open. All player scripts read input only through it.
 - Upgrades call setters through inspector UnityEvents (`StatUpgrade.apply`) — renaming `SetRange`, `SetMaxLiftMass`, `SetSpeedMultiplier` silently breaks the wiring.
 - UI is IMGUI (`OnGUI`) everywhere: `UpgradeMenu` (coins line at y=10), `HealthHud` (HP at y=35), both with `uiScale`. New HUD lines should follow the same pattern/scale.
