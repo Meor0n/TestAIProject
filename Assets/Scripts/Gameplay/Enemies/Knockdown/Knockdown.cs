@@ -3,8 +3,7 @@ using UnityEngine;
 
 // A hit stronger than knockdownForce turns the kinematic body dynamic so it topples over,
 // then after downTime it smoothly stands back up where it fell.
-// Force is computed like ImpactDamage: impulse / dt = mass * acceleration of the hit.
-[RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(Rigidbody), typeof(ImpactSensor))]
 public class Knockdown : MonoBehaviour
 {
     [SerializeField] float knockdownForce = 2500f;
@@ -15,17 +14,18 @@ public class Knockdown : MonoBehaviour
     float standHeight;
     bool down;
 
+    public bool IsDown => down;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
         standHeight = transform.position.y; // shortcut: assumes flat ground, raycast down if terrain gets uneven
+        GetComponent<ImpactSensor>().Hit += OnHit;
     }
 
-    void OnCollisionEnter(Collision collision)
+    void OnHit(Collision collision, float force)
     {
-        if (down || collision.rigidbody == null) return;
-        float force = collision.impulse.magnitude / Time.fixedDeltaTime;
-        if (force < knockdownForce) return;
+        if (down || force < knockdownForce) return;
 
         down = true;
         rb.isKinematic = false;

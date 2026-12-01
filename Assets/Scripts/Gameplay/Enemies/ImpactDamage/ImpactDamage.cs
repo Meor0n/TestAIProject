@@ -1,8 +1,7 @@
 using UnityEngine;
 
-// Damage from objects hitting us. collision.impulse = mass * Δv, so impulse / dt = mass * acceleration
-// (the impact force): heavier and faster objects hit harder. Weak touches below minForce are ignored.
-[RequireComponent(typeof(Health))]
+// Damage from objects hitting us: heavier and faster objects hit harder. Weak touches below minForce are ignored.
+[RequireComponent(typeof(Health), typeof(ImpactSensor))]
 public class ImpactDamage : MonoBehaviour
 {
     [SerializeField] float damagePerNewton = 0.01f;
@@ -10,12 +9,14 @@ public class ImpactDamage : MonoBehaviour
 
     Health health;
 
-    void Awake() => health = GetComponent<Health>();
-
-    void OnCollisionEnter(Collision collision)
+    void Awake()
     {
-        if (collision.rigidbody == null) return; // only thrown physics objects, not the floor
-        float force = collision.impulse.magnitude / Time.fixedDeltaTime;
+        health = GetComponent<Health>();
+        GetComponent<ImpactSensor>().Hit += OnHit;
+    }
+
+    void OnHit(Collision collision, float force)
+    {
         if (force >= minForce) health.TakeDamage(force * damagePerNewton);
     }
 }

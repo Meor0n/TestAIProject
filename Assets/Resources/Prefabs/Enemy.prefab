@@ -64,6 +64,12 @@ GameObject:
   - component: {fileID: 3990471749593934017}
   - component: {fileID: 4022378621650133660}
   - component: {fileID: 380249230768458332}
+  - component: {fileID: 5000245519879046628}
+  - component: {fileID: 4825198920768684927}
+  - component: {fileID: 7322110705564737570}
+  - component: {fileID: 8086806925465583803}
+  - component: {fileID: 8247497693604524185}
+  - component: {fileID: 878536569517219128}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -232,6 +238,88 @@ MonoBehaviour:
   knockdownForce: 2500
   downTime: 3
   getUpTime: 0.6
+--- !u!114 &5000245519879046628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4023876545479186057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7abc78078f5ef3b43bf133f4674a7a84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 2.5
+  turnSpeed: 360
+  stopDistance: 1.2
+--- !u!114 &4825198920768684927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4023876545479186057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09afc4672858630468c3b82cf82a3694, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectives: []
+--- !u!114 &7322110705564737570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4023876545479186057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58d284dadcebc384fbcbca37a5954fe9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minHitterSpeed: 2.8
+--- !u!114 &8086806925465583803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4023876545479186057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f38414b606d146a469c3e956a504fc09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetTag: Player
+  detectRadius: 8
+  loseRadius: 12
+--- !u!114 &8247497693604524185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4023876545479186057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a39fb3d5ae498824cae408034f33d9ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &878536569517219128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4023876545479186057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b9a9c3e16e3cfc469eaa7eeefe9e257, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  leashDistance: 6
+  ignoreTime: 5
 --- !u!1 &4367607397790980558
 GameObject:
   m_ObjectHideFlags: 0
