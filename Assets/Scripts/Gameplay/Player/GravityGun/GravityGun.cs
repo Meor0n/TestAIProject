@@ -71,6 +71,7 @@ public class GravityGun : MonoBehaviour
         held.AddForce(Vector3.ClampMagnitude(force, maxForce));
         held.angularVelocity *= 1f / (1f + angularDamping * Time.fixedDeltaTime);
         if (held.TryGetComponent(out FaceHolder face)) face.FaceToward(transform.position);
+        if (held.TryGetComponent(out SpinCharge spin)) spin.Point(aim.forward);
     }
 
     void TryGrab()
@@ -116,6 +117,7 @@ public class GravityGun : MonoBehaviour
     {
         if (held == null) return;
         float speed = Mathf.Min(shootImpulse / held.mass, maxShootSpeed, LaunchLimit(held));
+        if (held.TryGetComponent(out SpinCharge charge)) { speed *= charge.ShotSpeedMultiplier; charge.Launch(); }
         held.linearVelocity = aim.forward * speed;
         Log(ref lastGrabLog, $"shot {held.name}, speed {speed:F1}");
         held = null;
@@ -129,6 +131,7 @@ public class GravityGun : MonoBehaviour
         if (held == null) return;
         Log(ref lastGrabLog, $"released {held.name}, speed {held.linearVelocity.magnitude:F1}");
         held.linearVelocity = Vector3.ClampMagnitude(held.linearVelocity, Mathf.Min(maxThrowSpeed, LaunchLimit(held)));
+        if (held.TryGetComponent(out SpinCharge charge)) charge.Launch();
         held = null;
     }
 }

@@ -17,6 +17,8 @@ public class ImpactDamage : MonoBehaviour
 
     void OnHit(Collision collision, float force)
     {
-        if (force >= minForce) health.TakeDamage(force * damagePerNewton);
+        if (force < minForce) return;
+        float multiplier = collision.rigidbody.TryGetComponent(out SpinCharge charge) ? charge.DamageMultiplier : 1f;
+        health.TakeDamage(force * damagePerNewton * multiplier);
     }
 }
