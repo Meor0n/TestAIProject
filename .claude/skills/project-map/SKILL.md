@@ -28,7 +28,7 @@ Script paths above are relative to `Assets/Scripts/`.
 - `ImpactSensor.Hit(Collision, force)` feeds both `ImpactDamage` and `Knockdown`. `ImpactDamage` multiplies by the hitter's `SpinCharge.DamageMultiplier`.
 - `PlayerInputReader.Blocked` mutes all gameplay input while the upgrade menu is open. All player scripts read input only through it.
 - Upgrades call setters through inspector UnityEvents (`StatUpgrade.apply`) — renaming `SetRange`, `SetMaxLiftMass`, `SetSpeedMultiplier` silently breaks the wiring.
-- UI is IMGUI (`OnGUI`) everywhere: `UpgradeMenu` (coins line at y=10), `HealthHud` (HP at y=35), both with `uiScale`. New HUD lines should follow the same pattern/scale.
+- UI is IMGUI (`OnGUI`). HUD draws through `Common/UI/Hud` (static): `Hud.Begin()` = 1080-high virtual canvas (`Hud.Width/Height`), `Box` (rounded via `GUI.DrawTexture` borderRadius), `Panel`, outlined `Text`, `Heart`/`Coin` icons, `Style(size, anchor, font)` with Roboto Black fonts from `Resources/Fonts/`. Layout: HP panel bottom-left (`HealthHud`), coins top-right (`WalletHud`) + `[Tab] Upgrades` hint under it (`UpgradeMenu`), wave label+pill top-center (`WaveTimerHud`), crosshair at center (`CrosshairHud`), `FIGHT!` at 30% height (`WaveStartBanner`). Upgrade shop (`UpgradeMenu`) is a centered Hud panel: dim backdrop, orange `UPGRADES` header, a row per upgrade with level pips and a green buy pill (coin + cost; grey when unaffordable/MAX; clicks via invisible `GUI.Button`).
 
 ## Not implemented yet (don't assume they exist)
 

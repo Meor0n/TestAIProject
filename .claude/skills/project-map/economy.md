@@ -1,7 +1,7 @@
 # Economy: coins, valuables, selling, upgrades
 
 ## Wallet
-`Assets/Scripts/Gameplay/Player/Wallet/Wallet.cs` on Player. Starts with `coins` (500, set in inspector). `Add`, `TrySpend`, `Changed` event. No kill rewards yet.
+`Assets/Scripts/Gameplay/Player/Wallet/Wallet.cs` on Player. Starts with `coins` (500, set in inspector). `Add`, `TrySpend`, `Changed` event. No kill rewards yet. `WalletHud.cs` (same folder, on Player) draws the top-right coin panel.
 
 ## Valuables & selling
 - `Gameplay/Valuables/Sell/Valuable.cs` — marker with `price` (default 50) on a rigidbody.
@@ -14,7 +14,7 @@
 
 ## Upgrades
 - `Gameplay/Player/Upgrades/StatUpgrade.cs` — one stat: `values[]` per level (values[0] applied on Start), `costs[i]` buys `values[i+1]`, `apply` UnityEvent<float> wired in inspector.
-- `Gameplay/Player/Upgrades/UpgradeMenu.cs` — Tab toggles IMGUI shop, unlocks cursor, sets `PlayerInputReader.Blocked`. Always shows `Coins: N  [Tab] Upgrades` at top-left.
+- `Gameplay/Player/Upgrades/UpgradeMenu.cs` — Tab toggles IMGUI shop, unlocks cursor, sets `PlayerInputReader.Blocked`. Always shows the `[Tab] Upgrades` hint under the coin panel; the shop is a centered Hud panel (rows: title, level pips, buy pill with cost / MAX).
 - Scene: `Player/Upgrades` [UpgradeMenu] with children:
   - `GrabRange` → `GravityGun.SetRange`
   - `LiftMass` → `GravityGun.SetMaxLiftMass` (also scales shoot impulse)

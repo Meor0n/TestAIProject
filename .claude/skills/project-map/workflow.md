@@ -25,4 +25,5 @@
 5. `TAI_CityEnvironment` — city built from Samples
 6. `TAI_UpgradeSystem` — coins, upgrades, cart, valuables, sell zone, aim-assist grab fix
 7. `[DEV]` — health bar fix, player Health + zombie attacks on player, zombie textures
-8. Wave timer / "wave X of Y" UI was requested in a later chat but is **not in the repo**.
+8. Waves + wave timer UI; then styled HUD (`Common/UI/Hud`, heart HP, coins, wave pill, FIGHT banner).
+- Screenshot in play mode: eval `ScreenCapture.CaptureScreenshot("<abs scratchpad path>.png")`, then Read the png.
