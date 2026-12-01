@@ -8,4 +8,5 @@ public class PlayerInputReader : MonoBehaviour
     public bool RunHeld => Input.GetKey(KeyCode.LeftShift);
     public bool JumpPressed => Input.GetKeyDown(KeyCode.Space);
     public bool GrabHeld => Input.GetMouseButton(0);
+    public bool ShootPressed => Input.GetMouseButtonDown(1);
 }

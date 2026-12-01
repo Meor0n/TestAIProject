@@ -12,17 +12,27 @@ public class GravityGun : MonoBehaviour
     [SerializeField] float maxLiftMass = 60f; // heavier objects can't be lifted, only dragged
     [SerializeField] float pullSpeed = 20f;
     [SerializeField] float maxThrowSpeed = 25f;
+    [SerializeField] float shootImpulse = 300f; // N·s; launch speed = impulse / mass
+    [SerializeField] float maxShootSpeed = 40f;
     [SerializeField] LayerMask grabMask = ~0;
     [SerializeField] bool debugLog = true;
 
     Rigidbody held;
+    bool shootQueued, waitForGrabRelease;
     string lastInputLog, lastGrabLog;
+
+    void Update()
+    {
+        if (input.ShootPressed) shootQueued = true;
+    }
 
     void FixedUpdate()
     {
+        if (shootQueued) { shootQueued = false; Shoot(); }
+
         Log(ref lastInputLog, input.GrabHeld ? "input: grab held" : "input: grab released");
-        if (!input.GrabHeld) { Release(); return; }
-        if (held == null) TryGrab();
+        if (!input.GrabHeld) { Release(); waitForGrabRelease = false; return; }
+        if (held == null && !waitForGrabRelease) TryGrab();
         if (held == null) return;
 
         Vector3 target = transform.position + aim.forward * holdDistance;
@@ -54,6 +64,17 @@ public class GravityGun : MonoBehaviour
         if (!debugLog || msg == last) return;
         last = msg;
         Debug.Log($"[GravityGun] {msg}", this);
+    }
+
+    // Same impulse for every object, so heavy ones launch slower.
+    void Shoot()
+    {
+        if (held == null) return;
+        float speed = Mathf.Min(shootImpulse / held.mass, maxShootSpeed);
+        held.linearVelocity = aim.forward * speed;
+        Log(ref lastGrabLog, $"shot {held.name}, speed {speed:F1}");
+        held = null;
+        waitForGrabRelease = true; // don't re-grab the shot object while LMB is still down
     }
 
     void Release()

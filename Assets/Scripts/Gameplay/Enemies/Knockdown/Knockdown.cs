@@ -31,7 +31,9 @@ public class Knockdown : MonoBehaviour
         rb.isKinematic = false;
         Vector3 point = collision.GetContact(0).point;
         Vector3 dir = Vector3.ProjectOnPlane(transform.position - point, Vector3.up).normalized;
-        rb.AddForceAtPosition(dir * collision.impulse.magnitude, point, ForceMode.Impulse);
+        // push at the top of the body so it tips over instead of sliding
+        Vector3 top = new Vector3(point.x, collision.GetContact(0).thisCollider.bounds.max.y, point.z);
+        rb.AddForceAtPosition(dir * collision.impulse.magnitude, top, ForceMode.Impulse);
         StartCoroutine(GetUp());
     }
 
