@@ -1,7 +1,7 @@
 # Player
 
 Scene: `[GAME_LOOP]/Player` (tag `Player`), capsule primitive + `Rigidbody` + `CapsuleCollider`.
-Children: `Head` → `Main Camera` (→ `GravityGun`), `Upgrades` (see [economy.md](economy.md)).
+Children: `Head` [DamageShake] → `Main Camera`, `DamageVignette` (→ `GravityGun`), `Upgrades` (see [economy.md](economy.md)).
 
 Components on Player: `PlayerInputReader, RigidbodyMovement, RigidbodyJump, MouseLook, Wallet, Health, HealthHud`.
 
@@ -15,6 +15,8 @@ Components on Player: `PlayerInputReader, RigidbodyMovement, RigidbodyJump, Mous
 | `Gameplay/Player/Look/MouseLook.cs` | Yaw rotates body (`body.rotation` directly), pitch rotates camera pivot (`Head`, not the camera — the camera's own transform belongs to MoveBob/StrafeTilt); locks cursor on Start | Sets `body.rotation` per frame on purpose — `MoveRotation` per frame dropped input |
 | `Gameplay/Player/ViewSway/MoveBob.cs` | Bobs its transform's localPosition by body horizontal speed (off when \|vy\| > 1) | On `Main Camera` and `GravityGun/Sway` with different amplitudes |
 | `Gameplay/Player/ViewSway/StrafeTilt.cs` | Rolls its transform toward sideways velocity | Camera 2°, gun 5° |
+| `Gameplay/Player/HitFeedback/DamageShake.cs` | On `Health.Damaged` one tilt-and-return of its rotation (x·e^(1-x) curve, 0.15°/dmg, max 2.5°) | On `Head`; works because MouseLook overwrites Head rotation every Update and shake is applied in LateUpdate |
+| `Gameplay/Player/HitFeedback/DamageVignette.cs` | On `Health.Damaged` raises the weight of its global `Volume` (priority 10, profile `Resources/Configs/DamageVignetteProfile.asset`: bruise-purple/red vignette), fades 1.5/s | Child `Player/DamageVignette` |
 | `Gameplay/Common/Health/HealthHud.cs` | IMGUI label `HP: N` at (10,35) | World-space HealthBar is invisible in first person, hence this |
 
 `Assets/Settings/Inputs/InputSystem_Actions.inputactions` exists (template) but is **not used** — input is legacy `Input`.

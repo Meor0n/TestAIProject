@@ -11,8 +11,9 @@ public class MeleeAttack : MonoBehaviour
     [SerializeField] float angle = 45f; // full width of the frontal attack cone
     [SerializeField] float damage = 10f;
     [SerializeField] float windUp = 1f;
+    [SerializeField] float swingTime = 0.38f; // Punch clip: fist lands this long after the swing starts
 
-    public event Action AttackStarted;
+    public event Action AttackStarted; // the swing animation starts here, swingTime before the damage
 
     KinematicMover mover;
     Knockdown knockdown;
@@ -40,8 +41,9 @@ public class MeleeAttack : MonoBehaviour
     {
         attacking = true;
         mover.enabled = false;
-        AttackStarted?.Invoke();
-        yield return new WaitForSeconds(windUp);
+        yield return new WaitForSeconds(windUp - swingTime);
+        if (!IsDown()) AttackStarted?.Invoke();
+        yield return new WaitForSeconds(swingTime);
         mover.enabled = true;
         attacking = false;
 
