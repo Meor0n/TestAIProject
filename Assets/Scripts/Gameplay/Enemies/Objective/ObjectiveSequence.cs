@@ -6,6 +6,9 @@ public class ObjectiveSequence : MonoBehaviour
 {
     [SerializeField] Transform[] objectives;
 
+    // Spawned enemies get the scene objectives from their spawner.
+    public void SetObjectives(Transform[] value) => objectives = value;
+
     public Transform Current
     {
         get

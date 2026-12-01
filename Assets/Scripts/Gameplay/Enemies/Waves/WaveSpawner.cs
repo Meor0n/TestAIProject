@@ -1,0 +1,51 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+// Runs the waves from a WaveConfig: waits firstWaveDelay, spawns a wave at random spawn points,
+// waits until every zombie of it is dead, takes a break, then the next wave.
+public class WaveSpawner : MonoBehaviour
+{
+    [SerializeField] WaveConfig config;
+    [SerializeField] Transform[] spawnPoints;
+    [SerializeField] Transform[] objectives;
+
+    readonly List<GameObject> alive = new();
+
+    float nextWaveAt;
+
+    public int CurrentWave { get; private set; }
+    public int WaveCount => config.waves.Length;
+    public bool HasNextWave => CurrentWave < WaveCount;
+    // Seconds until the next wave starts; 0 while a wave is running.
+    public float TimeToNextWave => Mathf.Max(0f, nextWaveAt - Time.time);
+
+    IEnumerator Start()
+    {
+        for (int i = 0; i < config.waves.Length; i++)
+        {
+            float delay = i == 0 ? config.firstWaveDelay : config.breakBetweenWaves;
+            nextWaveAt = Time.time + delay;
+            yield return new WaitForSeconds(delay);
+            CurrentWave = i + 1;
+
+            foreach (WaveConfig.Group group in config.waves[i].groups)
+                for (int n = 0; n < group.count; n++)
+                {
+                    Spawn(group.prefab);
+                    yield return new WaitForSeconds(config.spawnInterval);
+                }
+
+            yield return new WaitUntil(() => alive.TrueForAll(z => z == null));
+            alive.Clear();
+        }
+    }
+
+    void Spawn(GameObject prefab)
+    {
+        Transform point = spawnPoints[Random.Range(0, spawnPoints.Length)];
+        GameObject zombie = Instantiate(prefab, point.position, point.rotation);
+        if (zombie.TryGetComponent(out ObjectiveSequence sequence)) sequence.SetObjectives(objectives);
+        alive.Add(zombie);
+    }
+}
