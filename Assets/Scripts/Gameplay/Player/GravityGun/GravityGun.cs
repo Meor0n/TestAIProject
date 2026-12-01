@@ -11,6 +11,8 @@ public class GravityGun : MonoBehaviour
     [SerializeField] float holdDistance = 2f;
     [SerializeField] float maxLiftMass = 60f; // heavier objects can't be lifted, only dragged
     [SerializeField] float pullSpeed = 20f;
+    [SerializeField] float followGain = 10f; // 1/s: speed per metre of error near the hold point, no overshoot
+    [SerializeField] float angularDamping = 10f; // 1/s: kills spin and swinging while held
     [SerializeField] float maxThrowSpeed = 25f;
     [SerializeField] float shootImpulse = 300f; // N·s; launch speed = impulse / mass
     [SerializeField] float maxShootSpeed = 40f;
@@ -21,9 +23,11 @@ public class GravityGun : MonoBehaviour
     Rigidbody held;
     Rigidbody owner; // the player's body; transform.root is the scene folder, so it can't be used for this check
     bool shootQueued, waitForGrabRelease;
+    Vector3 lastHoldPoint, holdPointVelocity;
     string lastInputLog, lastGrabLog;
 
     public Rigidbody Held => held;
+    Vector3 HoldPoint => transform.position + aim.forward * holdDistance;
     public void SetRange(float value) => range = value;
     // Shoot impulse scales with lift capacity: after doubling it, 40 kg flies like 20 kg did before.
     public void SetMaxLiftMass(float value)
@@ -49,16 +53,23 @@ public class GravityGun : MonoBehaviour
         if (held == null) return;
         if (held.isKinematic) { held = null; return; } // taken over by its owner, e.g. a ragdoll standing up
 
-        Vector3 target = transform.position + aim.forward * holdDistance;
+        Vector3 target = HoldPoint;
+        // the held body moves with the player: feed the hold point's own velocity forward (smoothed: look turns in Update, not per physics step)
+        holdPointVelocity = Vector3.Lerp(holdPointVelocity, (target - lastHoldPoint) / Time.fixedDeltaTime, 0.5f);
+        lastHoldPoint = target;
         Vector3 toTarget = target - held.position;
         if (toTarget.magnitude > range) { Release(); return; }
 
-        Vector3 desiredVelocity = Vector3.ClampMagnitude(toTarget / Time.fixedDeltaTime, pullSpeed);
+        float maxForce = maxLiftMass * -Physics.gravity.y;
+        // slow down in time: never ask for more speed than half the spare force can brake before the hold point
+        float dist = toTarget.magnitude;
+        float brake = 0.5f * Mathf.Max(maxForce / held.mass + Physics.gravity.y, 1f);
+        float speed = Mathf.Min(pullSpeed, dist * followGain, Mathf.Sqrt(2f * brake * dist));
+        Vector3 desiredVelocity = holdPointVelocity + (dist > 0.0001f ? toTarget / dist * speed : Vector3.zero);
         // force needed to reach desired velocity this step while cancelling gravity
         Vector3 force = held.mass * ((desiredVelocity - held.linearVelocity) / Time.fixedDeltaTime - Physics.gravity);
-        float maxForce = maxLiftMass * -Physics.gravity.y;
         held.AddForce(Vector3.ClampMagnitude(force, maxForce));
-        held.angularVelocity *= 0.95f;
+        held.angularVelocity *= 1f / (1f + angularDamping * Time.fixedDeltaTime);
         if (held.TryGetComponent(out FaceHolder face)) face.FaceToward(transform.position);
     }
 
@@ -67,6 +78,8 @@ public class GravityGun : MonoBehaviour
         Rigidbody rb = FindTarget();
         if (rb == null) { Log(ref lastGrabLog, "no grabbable body near crosshair"); return; }
         held = rb;
+        lastHoldPoint = HoldPoint;
+        holdPointVelocity = Vector3.zero;
         Log(ref lastGrabLog, $"grabbed {rb.name} (mass {rb.mass})");
     }
 
@@ -102,18 +115,20 @@ public class GravityGun : MonoBehaviour
     void Shoot()
     {
         if (held == null) return;
-        float speed = Mathf.Min(shootImpulse / held.mass, maxShootSpeed);
+        float speed = Mathf.Min(shootImpulse / held.mass, maxShootSpeed, LaunchLimit(held));
         held.linearVelocity = aim.forward * speed;
         Log(ref lastGrabLog, $"shot {held.name}, speed {speed:F1}");
         held = null;
         waitForGrabRelease = true; // don't re-grab the shot object while LMB is still down
     }
 
+    static float LaunchLimit(Rigidbody rb) => rb.TryGetComponent(out LaunchSpeedLimit l) ? l.MaxSpeed : float.MaxValue;
+
     void Release()
     {
         if (held == null) return;
         Log(ref lastGrabLog, $"released {held.name}, speed {held.linearVelocity.magnitude:F1}");
-        held.linearVelocity = Vector3.ClampMagnitude(held.linearVelocity, maxThrowSpeed);
+        held.linearVelocity = Vector3.ClampMagnitude(held.linearVelocity, Mathf.Min(maxThrowSpeed, LaunchLimit(held)));
         held = null;
     }
 }

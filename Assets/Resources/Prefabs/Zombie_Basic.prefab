@@ -74,6 +74,7 @@ GameObject:
   - component: {fileID: 5568400723643762867}
   - component: {fileID: 9002556130148802949}
   - component: {fileID: 5690947039482046799}
+  - component: {fileID: 8775551759696499208}
   - component: {fileID: 3123883083080918278}
   m_Layer: 0
   m_Name: Zombie_Basic
@@ -354,6 +355,19 @@ MonoBehaviour:
   animator: {fileID: 2715239329343821136}
   hips: {fileID: 2652110708095058796}
   maxPushSpeed: 8
+--- !u!114 &8775551759696499208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4023876545479186057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80931cb07cb8e3a4d9c22de6750a1c5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bodyMass: 72
 --- !u!114 &3123883083080918278
 MonoBehaviour:
   m_ObjectHideFlags: 0

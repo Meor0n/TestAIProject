@@ -10,7 +10,7 @@
 - Scene: `[ENVIRONMENT]/Valuables/*` (3 Gem, 3 GoldBar, 1 GoldStatue), `[GAME_LOOP]/SellZone` (`SellZone.mat`).
 
 ## Cart
-`[GAME_LOOP]/Cart` (prefab `Prefabs/Cart.prefab`, scaled 1.5× per user request): dynamic `Rigidbody` + `FaceHolder`, children Floor + 4 walls (BoxColliders). Grabbed by the gravity gun to carry valuables to the SellZone; valuables can be grabbed out of it (aim assist reaches over the rim).
+`[GAME_LOOP]/Cart` (prefab `Prefabs/Cart.prefab`, scaled 1.5× per user request): dynamic `Rigidbody` (15 kg, drag 2) + `FaceHolder` + `LaunchSpeedLimit` (5 m/s), children Floor + 4 walls (BoxColliders). Grabbed by the gravity gun to carry valuables to the SellZone; valuables can be grabbed out of it (aim assist reaches over the rim).
 
 ## Upgrades
 - `Gameplay/Player/Upgrades/StatUpgrade.cs` — one stat: `values[]` per level (values[0] applied on Start), `costs[i]` buys `values[i+1]`, `apply` UnityEvent<float> wired in inspector.

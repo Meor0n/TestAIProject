@@ -12,6 +12,7 @@ public class ImpactSensor : MonoBehaviour
     [SerializeField] float minHitterSpeed = 2.8f;
 
     public event Action<Collision, float> Hit;
+    public Vector3 Velocity => velocity;
 
     Rigidbody rb;
     Vector3 lastPosition, velocity;
