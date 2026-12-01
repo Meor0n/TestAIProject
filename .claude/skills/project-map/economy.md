@@ -10,7 +10,7 @@
 - Scene: `[ENVIRONMENT]/Valuables/*` (3 Gem, 3 GoldBar, 1 GoldStatue), `[GAME_LOOP]/SellZone` (`SellZone.mat`).
 
 ## Cart
-`[GAME_LOOP]/Cart` (prefab `Prefabs/Cart.prefab`, scaled 1.5× per user request): dynamic `Rigidbody` (15 kg, drag 2) + `FaceHolder` + `LaunchSpeedLimit` (5 m/s), children Floor + 4 walls (BoxColliders). Grabbed by the gravity gun to carry valuables to the SellZone; valuables can be grabbed out of it (aim assist reaches over the rim).
+`[GAME_LOOP]/Cart` (prefab `Prefabs/Cart.prefab`, scaled 1.5× per user request): dynamic `Rigidbody` (15 kg, drag 2) + `FaceHolder` + `LaunchSpeedLimit` (5 m/s), child `Model` (`ZombieApocalypse/shopping-cart.fbx`, native size, rotated +90 Y so the handle is on -X = FaceHolder.localSide) + invisible BoxColliders fitted to its wire basket: Floor (y 0.5), 4 walls (rim 0.92), Chassis (ground to basket). Basket is small now (≈1.26×0.81 m after the 1.5 root scale); model material is plain grey (no texture in the fbx). Grabbed by the gravity gun to carry valuables to the SellZone; valuables can be grabbed out of it (aim assist reaches over the rim).
 
 ## Upgrades
 - `Gameplay/Player/Upgrades/StatUpgrade.cs` — one stat: `values[]` per level (values[0] applied on Start), `costs[i]` buys `values[i+1]`, `apply` UnityEvent<float> wired in inspector.
