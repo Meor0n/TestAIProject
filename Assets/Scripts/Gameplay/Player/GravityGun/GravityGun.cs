@@ -23,6 +23,7 @@ public class GravityGun : MonoBehaviour
     bool shootQueued, waitForGrabRelease;
     string lastInputLog, lastGrabLog;
 
+    public Rigidbody Held => held;
     public void SetRange(float value) => range = value;
     // Shoot impulse scales with lift capacity: after doubling it, 40 kg flies like 20 kg did before.
     public void SetMaxLiftMass(float value)
