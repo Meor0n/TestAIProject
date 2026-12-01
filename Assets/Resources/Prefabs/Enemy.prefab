@@ -70,6 +70,7 @@ GameObject:
   - component: {fileID: 8086806925465583803}
   - component: {fileID: 8247497693604524185}
   - component: {fileID: 878536569517219128}
+  - component: {fileID: 1533328044336376761}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -320,6 +321,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   leashDistance: 6
   ignoreTime: 5
+--- !u!114 &1533328044336376761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4023876545479186057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ba3979f0132dd468ed0b6cd202c59a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  range: 1.8
+  damage: 10
+  windUp: 1
 --- !u!1 &4367607397790980558
 GameObject:
   m_ObjectHideFlags: 0
