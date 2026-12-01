@@ -46,6 +46,7 @@ public class GravityGun : MonoBehaviour
         if (!input.GrabHeld) { Release(); waitForGrabRelease = false; return; }
         if (held == null && !waitForGrabRelease) TryGrab();
         if (held == null) return;
+        if (held.isKinematic) { held = null; return; } // taken over by its owner, e.g. a ragdoll standing up
 
         Vector3 target = transform.position + aim.forward * holdDistance;
         Vector3 toTarget = target - held.position;

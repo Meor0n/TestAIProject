@@ -7,8 +7,8 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class ImpactSensor : MonoBehaviour
 {
-    // Above enemy walk speed (2.5) so boxes shoved or squeezed between walking enemies don't count,
-    // below the slowest gravity-gun shot (300 N·s / 100 kg = 3 m/s).
+    // Below the slowest gravity-gun shot (300 N·s / 100 kg = 3 m/s). Zombies now run at 3.5, so a box one zombie
+    // shoves into another can count as a hit; shortcut: accepted (rare), check the shover if it starts to matter.
     [SerializeField] float minHitterSpeed = 2.8f;
 
     public event Action<Collision, float> Hit;
@@ -16,11 +16,9 @@ public class ImpactSensor : MonoBehaviour
     Rigidbody rb;
     Vector3 lastPosition, velocity;
 
-    void Awake()
-    {
-        rb = GetComponent<Rigidbody>();
-        lastPosition = rb.position;
-    }
+    void Awake() => rb = GetComponent<Rigidbody>();
+
+    void OnEnable() => lastPosition = rb.position; // pooled reuse teleports the body
 
     // Tracked from position because a kinematic body reports zero linearVelocity.
     void FixedUpdate()
@@ -31,6 +29,7 @@ public class ImpactSensor : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
+        if (!enabled) return; // collision messages reach disabled scripts too
         if (collision.rigidbody == null) return; // only physics objects, not the floor
 
         Vector3 n = collision.GetContact(0).normal; // points from the hitter to us

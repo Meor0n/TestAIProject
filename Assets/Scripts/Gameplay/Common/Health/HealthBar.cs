@@ -5,12 +5,13 @@ public class HealthBar : MonoBehaviour
 {
     [SerializeField] Health health;
     [SerializeField] Transform fill; // child quad, full width = 1 at localScale.x = 1
+    [SerializeField] Transform follow; // optional: track this horizontally (e.g. ragdoll hips), else the parent
 
     float height; // stays above the owner even when it lies on the ground
 
     void Awake() => height = transform.localPosition.y;
     void OnEnable() { health.Changed += Refresh; Refresh(health); }
-    void Start() => Refresh(health); // OnEnable can run before Health.Awake sets Current, leaving the bar empty
+    void Start() => Refresh(health); // OnEnable can run before Health.OnEnable sets Current, leaving the bar empty
     void OnDisable() => health.Changed -= Refresh;
 
     void Refresh(Health h)
@@ -23,7 +24,8 @@ public class HealthBar : MonoBehaviour
 
     void LateUpdate()
     {
-        transform.position = transform.parent.position + Vector3.up * height;
+        Vector3 p = follow != null ? follow.position : transform.parent.position;
+        transform.position = new Vector3(p.x, transform.parent.position.y + height, p.z);
         Camera cam = Camera.main;
         if (cam != null) transform.rotation = cam.transform.rotation;
     }

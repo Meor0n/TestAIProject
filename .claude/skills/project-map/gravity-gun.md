@@ -4,7 +4,7 @@ Scene: `Player/Main Camera/GravityGun` (`GravityGun` component, `aim` = camera).
 Script: `Assets/Scripts/Gameplay/Player/GravityGun/GravityGun.cs`.
 
 ## Behaviour
-- **Hold LMB**: grab the non-kinematic rigidbody nearest the crosshair (aim assist: `SphereCastAll` radius `aimRadius`, searched up to first obstacle + 1 m so it reaches over the cart rim but not through walls). Owner's own rigidbody is skipped.
+- **Hold LMB**: grab the non-kinematic rigidbody nearest the crosshair (aim assist: `SphereCastAll` radius `aimRadius`, searched up to first obstacle + 1 m so it reaches over the cart rim but not through walls). Owner's own rigidbody is skipped. Ragdoll limbs of downed/dead zombies are grabbable; if the held body turns kinematic (ragdoll stands up, corpse sinks) the gun drops it.
 - **Pull**: force toward `gun + aim.forward * holdDistance`, capped by `maxLiftMass * g` → light objects fly in, heavier than `maxLiftMass` (60) only drag on the ground. Damps angular velocity. Releases if target point is farther than `range` (20).
 - **Release LMB**: object keeps velocity, clamped to `maxThrowSpeed` (throw).
 - **RMB while holding**: shoot — `speed = min(shootImpulse / mass, maxShootSpeed)` (same impulse for all → heavy launches slower). After a shot, no re-grab until LMB is released (`waitForGrabRelease`).

@@ -25,8 +25,10 @@ Note: `transform.root` of scene objects is the bracket folder, not the object �
 Tags used: `Player`, `MainCamera`. Layers: defaults only.
 
 ## Assets (`Assets/Resources/`)
-- `Prefabs/` — `Base, Cart, Enemy`, `Valuables/{Gem,GoldBar,GoldStatue}`
-- `Materials/` — `Cart, Enemy, Flag, FlagPole, Gate, Gem, Gold, HealthBarBackground, HealthBarFill, SellZone`
+- `Prefabs/` — `Base, Cart, Zombie_Basic`, `Valuables/{Gem,GoldBar,GoldStatue}`
+- `Animations/` — `Zombie_Basic.controller`
+- `Configs/` — `WaveConfig`
+- `Materials/` — `Cart, Flag, FlagPole, Gate, Gem, Gold, HealthBarBackground, HealthBarFill, SellZone`
 - `Characters/Meshes/` — survivors (`Characters_{GermanShepherd,Lis,Matt,Pug,Sam,Shaun}`) and zombies (`Zombie_{Arm,Basic,Chubby,Ribcage}`); `Characters/Textures/Zombie_Atlas.png`
 - `Environments/Meshes/City/` — modular city kit (Brick_*, Building_*, Cornice_*, Decal_*, Door*, Street_*, …), `Environments/Textures/City/`, `Environments/Materials/{WaterMat, New Material}`
 
