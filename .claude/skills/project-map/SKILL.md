@@ -1,0 +1,38 @@
+---
+name: project-map
+description: Map of this Unity project (first-person gravity-gun base-defense game with zombies, loot selling and upgrades). Load before any task in this project to find which scripts, scene objects and prefabs a feature lives in, how systems connect, and known gotchas. Points to per-system reference files.
+---
+
+# Project map
+
+Unity 6 (6000.0.58f2), URP, single scene `Assets/Scenes/SampleScene.unity`.
+Game: first-person player with a **gravity gun** grabs/throws/shoots physics objects. **Zombies** walk to the **base** (Gate → Flag) and attack it or the player; thrown objects damage and knock them down. Player collects **valuables**, sells them in a **sell zone** (cart helps carry), spends **coins** on **upgrades**.
+
+Read only the file for the system you touch:
+
+| System | File | Scripts |
+|---|---|---|
+| Player: input, move, jump, look, HP HUD | [player.md](player.md) | `Common/Input/PlayerInputReader`, `Gameplay/Player/{Movement,Jump,Look}` |
+| Gravity gun (grab, throw, shoot) + cart facing | [gravity-gun.md](gravity-gun.md) | `Gameplay/Player/GravityGun`, `Gameplay/Cart/FaceHolder` |
+| Enemies: AI, movement, attack, damage, knockdown | [enemies.md](enemies.md) | `Gameplay/Enemies/*`, `Gameplay/Common/{Health,Impact}` |
+| Economy: wallet, valuables, sell zone, upgrades | [economy.md](economy.md) | `Gameplay/Player/{Wallet,Upgrades}`, `Gameplay/Valuables/Sell` |
+| Scene layout, prefabs, assets, city | [scene-and-assets.md](scene-and-assets.md) | — |
+| Unity CLI workflow, testing in play mode, history | [workflow.md](workflow.md) | — |
+
+Script paths above are relative to `Assets/Scripts/`.
+
+## Cross-system contracts (read before changing shared code)
+
+- `Health` (`Gameplay/Common/Health`) is used by player, enemies, Gate and Flag. At 0 HP it **destroys the GameObject** — `ObjectiveSequence` relies on that to advance Gate → Flag. Player death = player destroyed (no game-over yet).
+- `ImpactSensor.Hit(Collision, force)` feeds both `ImpactDamage` and `Knockdown`.
+- `PlayerInputReader.Blocked` mutes all gameplay input while the upgrade menu is open. All player scripts read input only through it.
+- Upgrades call setters through inspector UnityEvents (`StatUpgrade.apply`) — renaming `SetRange`, `SetMaxLiftMass`, `SetSpeedMultiplier` silently breaks the wiring.
+- UI is IMGUI (`OnGUI`) everywhere: `UpgradeMenu` (coins line at y=10), `HealthHud` (HP at y=35), both with `uiScale`. New HUD lines should follow the same pattern/scale.
+
+## Not implemented yet (don't assume they exist)
+
+Waves / wave timer (discussed in a past chat, no code in repo), game over / win, enemy spawning, coin rewards for kills, save/load, audio, animations (zombie FBX meshes exist but enemies are capsules), NavMesh (package installed, unused).
+
+## Keep this map current
+
+When you add or change a system, update the matching file here (and this table if a new system appears). Keep entries short: what, where, how it connects, gotchas.

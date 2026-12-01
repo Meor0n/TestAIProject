@@ -1,6 +1,7 @@
 # Project rules
 
 - At the start of every session, invoke the `ponytail` skill (full level) and keep it active.
+- Before working on a task, load the `project-map` skill to find where things live; update its files when you add or change a system.
 - Drive the Unity Editor through the `unity` CLI (Pipeline package `com.unity.pipeline` is installed). A SessionStart hook reports connected Editors; if none are connected, ask before running `unity open .`.
 
 ## File structure (paths relative to `Assets/`)
