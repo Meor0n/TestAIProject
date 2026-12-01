@@ -14,12 +14,24 @@ public class GravityGun : MonoBehaviour
     [SerializeField] float maxThrowSpeed = 25f;
     [SerializeField] float shootImpulse = 300f; // N·s; launch speed = impulse / mass
     [SerializeField] float maxShootSpeed = 40f;
+    [SerializeField] float aimRadius = 0.5f;
     [SerializeField] LayerMask grabMask = ~0;
     [SerializeField] bool debugLog = true;
 
     Rigidbody held;
+    Rigidbody owner; // the player's body; transform.root is the scene folder, so it can't be used for this check
     bool shootQueued, waitForGrabRelease;
     string lastInputLog, lastGrabLog;
+
+    public void SetRange(float value) => range = value;
+    // Shoot impulse scales with lift capacity: after doubling it, 40 kg flies like 20 kg did before.
+    public void SetMaxLiftMass(float value)
+    {
+        shootImpulse *= value / maxLiftMass;
+        maxLiftMass = value;
+    }
+
+    void Awake() => owner = GetComponentInParent<Rigidbody>();
 
     void Update()
     {
@@ -45,17 +57,35 @@ public class GravityGun : MonoBehaviour
         float maxForce = maxLiftMass * -Physics.gravity.y;
         held.AddForce(Vector3.ClampMagnitude(force, maxForce));
         held.angularVelocity *= 0.95f;
+        if (held.TryGetComponent(out FaceHolder face)) face.FaceToward(transform.position);
     }
 
     void TryGrab()
     {
-        if (!Physics.Raycast(aim.position, aim.forward, out RaycastHit hit, range, grabMask, QueryTriggerInteraction.Ignore)) { Log(ref lastGrabLog, "ray: nothing hit"); return; }
-        Rigidbody rb = hit.rigidbody;
-        if (rb == null) { Log(ref lastGrabLog, $"ray: hit {hit.collider.name}, no rigidbody"); return; }
-        if (rb.isKinematic) { Log(ref lastGrabLog, $"ray: hit {rb.name}, kinematic"); return; }
-        if (rb.transform.IsChildOf(transform.root)) { Log(ref lastGrabLog, $"ray: hit {rb.name}, own body"); return; }
+        Rigidbody rb = FindTarget();
+        if (rb == null) { Log(ref lastGrabLog, "no grabbable body near crosshair"); return; }
         held = rb;
         Log(ref lastGrabLog, $"grabbed {rb.name} (mass {rb.mass})");
+    }
+
+    // Aim assist: the body whose centre is nearest the crosshair line within aimRadius,
+    // searched up to the first obstacle + 1 m (reaches over the cart rim, not through walls).
+    Rigidbody FindTarget()
+    {
+        Ray ray = new Ray(aim.position, aim.forward);
+        float maxDist = Physics.Raycast(ray, out RaycastHit first, range, grabMask, QueryTriggerInteraction.Ignore)
+            ? Mathf.Min(first.distance + 1f, range) : range;
+
+        Rigidbody best = null;
+        float bestOffset = float.MaxValue;
+        foreach (RaycastHit hit in Physics.SphereCastAll(ray, aimRadius, maxDist, grabMask, QueryTriggerInteraction.Ignore))
+        {
+            Rigidbody rb = hit.rigidbody;
+            if (rb == null || rb.isKinematic || rb == owner) continue;
+            float offset = Vector3.Cross(ray.direction, rb.worldCenterOfMass - ray.origin).magnitude;
+            if (offset < bestOffset) { bestOffset = offset; best = rb; }
+        }
+        return best;
     }
 
     // Logs only when this stage's message changes, so per-physics-step calls don't spam the console.
