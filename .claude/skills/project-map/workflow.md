@@ -8,6 +8,7 @@
 - `unity cmd console.get --tail N --level log --result-only` — read console.
 - `unity cmd` with no args lists all commands.
 - Write eval scripts in the session scratchpad, not the project.
+- **Gotcha:** an eval sent around play-mode start/stop can time out (30 s) and still run *later in edit mode*; a later `SaveOpenScenes` then bakes its test hacks into the scene (happened: GravityGun disabled, box made kinematic). Play-mode probes that mutate objects must start with `if (!Application.isPlaying) return "abort";`.
 - Scene edits made via eval must be saved (EditorSceneManager.SaveOpenScenes) or they are lost.
 
 ## Conventions (from CLAUDE.md + past sessions)
