@@ -168,6 +168,7 @@ GameObject:
   - component: {fileID: 8775551759696499208}
   - component: {fileID: 6813012532431155683}
   - component: {fileID: 2470096642397943716}
+  - component: {fileID: 2187125854593843712}
   - component: {fileID: 3123883083080918278}
   m_Layer: 0
   m_Name: Zombie_Basic
@@ -434,6 +435,8 @@ MonoBehaviour:
   maxDelay: 1
   depth: 2
   duration: 3
+  vfx: {fileID: 7658700544905453243, guid: 079fe4c0e15061b4197b50202864fbd4, type: 3}
+  vfxPoint: {fileID: 7122902165434495069}
 --- !u!114 &5690947039482046799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -497,6 +500,21 @@ MonoBehaviour:
   pushForce: 300
   maxPushSpeed: 1.1
   skin: 0.05
+--- !u!114 &2187125854593843712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4023876545479186057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed08b778e0e1cf0458f375117a795bd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 7284820544682639794, guid: e0a5a4073faf7384abc0bc6bd30778e4, type: 3}
+  dropPoint: {fileID: 7122902165434495069}
+  chance: 1
 --- !u!114 &3123883083080918278
 MonoBehaviour:
   m_ObjectHideFlags: 0

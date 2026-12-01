@@ -32,7 +32,7 @@ Script paths above are relative to `Assets/Scripts/`.
 
 ## Not implemented yet (don't assume they exist)
 
-Game over / win, enemy spawning, coin rewards for kills, save/load, audio, hit animations, zombie types other than Basic, NavMesh (package installed, unused).
+Game over / win, enemy spawning, coin rewards for kills (zombies drop a sellable GoldTrashBag instead), save/load, audio, hit animations, zombie types other than Basic, NavMesh (package installed, unused).
 
 ## Keep this map current
 
