@@ -374,6 +374,7 @@ MonoBehaviour:
   - {fileID: 878536569517219128}
   depth: 1
   duration: 0.5
+  vfx: {fileID: 7658700544905453243, guid: 079fe4c0e15061b4197b50202864fbd4, type: 3}
 --- !u!1 &4367607397790980558
 GameObject:
   m_ObjectHideFlags: 0

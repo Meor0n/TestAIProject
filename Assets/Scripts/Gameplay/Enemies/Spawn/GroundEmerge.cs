@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 // Every (re)spawn crawls out of the ground: starts below it in the Crawl pose and rises while crossfading into Idle.
-// AI and the body collider stay off until it is up, so it can't act or be hit mid-rise.
+// AI and the body collider stay off until it is up, so it can't act or be hit mid-rise. Optional dirt effect at ground level.
 public class GroundEmerge : MonoBehaviour
 {
     static readonly int Crawl = Animator.StringToHash("Crawl");
@@ -11,6 +11,7 @@ public class GroundEmerge : MonoBehaviour
     [SerializeField] Behaviour[] disableWhileEmerging;
     [SerializeField] float depth = 1f;
     [SerializeField] float duration = 1.5f;
+    [SerializeField] GameObject vfx; // pooled one-shot, spawned where the body breaks the ground
 
     Animator animator;
     Collider body;
@@ -29,6 +30,7 @@ public class GroundEmerge : MonoBehaviour
         SetAwake(false);
         Vector3 up = transform.position;
         Vector3 from = up + Vector3.down * depth;
+        if (vfx != null) PrefabPool.Get(vfx, GroundBelow(up), Quaternion.identity);
         transform.position = from + Vector3.down * 2f; // fully hidden until the child Animator is running
         yield return null;
 
@@ -43,6 +45,10 @@ public class GroundEmerge : MonoBehaviour
         transform.position = up;
         SetAwake(true);
     }
+
+    // Own colliders are off right now, so the ray only finds the ground.
+    static Vector3 GroundBelow(Vector3 p) =>
+        Physics.Raycast(p, Vector3.down, out RaycastHit hit, 5f, ~0, QueryTriggerInteraction.Ignore) ? hit.point : p + Vector3.down;
 
     void SetAwake(bool on)
     {
